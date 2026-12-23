@@ -20,6 +20,7 @@ mini_17_Arrays/
 ├── tests/
 │   ├── test_arrays.c
 │   └── run_tests.sh
+├── flowchart_lab17.drawio
 ├── Makefile
 └── README.md
 ```
@@ -29,6 +30,7 @@ mini_17_Arrays/
 - `src/main.c` — точка входа `main()`, консольное меню, проверка ввода и управление динамической памятью (`malloc` / `realloc` / `free`).
 - `tests/test_arrays.c` — модульные автотесты на базе `assert`.
 - `tests/run_tests.sh` — скрипт сборки и запуска автотестов через `gcc`.
+- `flowchart_lab17.drawio` — блок-схема алгоритма функции `slice_from_first_palindrome_x10` (draw.io).
 - `Makefile` — цели `all`, `run`, `test`, `clean` для сборки и тестирования из командной строки.
 
 ## 2. Реализованные функции
@@ -47,54 +49,12 @@ mini_17_Arrays/
    - **Параметры:** `src` — исходный массив; `n` — размер исходного массива; `out_size` — указатель для записи длины результата.
    - **Возвращает:** указатель на новый динамический массив или `NULL` (и `*out_size = 0`), если палиндромы не найдены, входные данные некорректны или не хватило памяти.
 
-## 3. Блок-схемы алгоритмов
+## 3. Блок-схема алгоритма
+Блок-схема основной функции `slice_from_first_palindrome_x10` выполнена в **draw.io**
 
-### 3.1. Функция `is_palindrome(value)`
-```mermaid
-flowchart TD
-    A([Начало: is_palindrome]) --> B[/Ввод: value/]
-    B --> C{value < 0?}
-    C -- Да --> D[return 0]
-    D --> Z([Конец])
-    C -- Нет --> E[original = value<br/>reversed = 0]
-    E --> F{value > 0?}
-    F -- Да --> G[reversed = reversed * 10 + value % 10<br/>value = value / 10]
-    G --> F
-    F -- Нет --> H[return reversed == original]
-    H --> Z
-```
+<img width="337" height="561" alt="Диаграмма без названия drawio (1)" src="https://github.com/user-attachments/assets/879399cd-67fb-409c-8afc-45d3994cd273" />
 
-### 3.2. Функция `slice_from_first_palindrome_x10(src, n, out_size)`
-```mermaid
-flowchart TD
-    A([Начало: slice_from_first_palindrome_x10]) --> B[/Ввод: src, n, out_size/]
-    B --> C{out_size == NULL?}
-    C -- Да --> D1[return NULL]
-    D1 --> Z([Конец])
-    C -- Нет --> E[*out_size = 0]
-    E --> F{src == NULL или n <= 0?}
-    F -- Да --> D2[return NULL]
-    D2 --> Z
-    F -- Нет --> G[found = 0<br/>count = 0<br/>result = NULL<br/>i = 0]
-    G --> H{i < n?}
-    H -- Нет --> I{found == 0?}
-    I -- Да --> D3[return NULL]
-    D3 --> Z
-    I -- Нет --> J[*out_size = count<br/>return result]
-    J --> Z
-    H -- Да --> K{found == 0?}
-    K -- Да --> L{is_palindrome src[i]?}
-    L -- Нет --> M[i = i + 1]
-    M --> H
-    L -- Да --> N[found = 1]
-    N --> O
-    K -- Нет --> O[temp = realloc result, count + 1]
-    O --> P{temp == NULL?}
-    P -- Да --> Q[free result<br/>*out_size = 0<br/>return NULL]
-    Q --> Z
-    P -- Нет --> R[result = temp<br/>result[count] = src[i] * 10<br/>count = count + 1]
-    R --> M
-```
+*Исходный код схемы для draw.io: [Shema.drawio](Shema.drawio)*
 
 ## 4. Сборка и запуск
 Из командной строки:
@@ -171,4 +131,3 @@ All 5 unit test suites passed.
 ## 6. Информация о разработчике
 - **ФИО:** Носырева Элла
 - **Группа:** бОТИ-261
-```
